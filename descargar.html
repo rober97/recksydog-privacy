@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163f32">
+  <meta name="description" content="Adopta perros, cría a sus cachorros y juega en tu patio. Descarga RecksyDog para Android desde Google Play.">
+  <title>Descargar RecksyDog para Android</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f6f2e7;color:#163f32;font:17px/1.55 system-ui,-apple-system,sans-serif}main{width:min(100%,520px);margin:auto;padding:36px 24px 28px}header{text-align:center}.dog{display:grid;place-items:center;width:88px;height:88px;margin:0 auto 16px;border-radius:28px;background:#e0e9d5;font-size:54px}.eyebrow{font-size:12px;letter-spacing:.13em;font-weight:800;text-transform:uppercase}h1{font-size:42px;line-height:1.15;margin:10px 0}header p{margin:16px 0 24px;color:#42584e}.button{display:block;padding:17px 14px;text-align:center;background:#163f32;color:#fff;text-decoration:none;font-weight:750;border-radius:16px;min-height:56px;box-shadow:0 5px 0 #cbd6bd}.button:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b67717;outline-offset:4px}.small{text-align:center;font-size:13px;color:#526459;margin:14px 0 24px}.moments{display:flex;justify-content:space-between;gap:8px;padding:20px 0;border-block:1px solid #d9ddcf;text-align:center;font-size:13px}.moments span{flex:1}.moments b{display:block;font-size:24px;margin-bottom:4px}details{margin:24px 0;padding:16px;background:#fffaf0;border:1px solid #dddccb;border-radius:16px}summary{cursor:pointer;font-weight:700}details p{font-size:15px}a{color:#185443}button{font:inherit;cursor:pointer;border:1px solid #58785d;border-radius:10px;padding:10px 15px;background:#fff;color:#163f32}input{display:block;width:100%;margin:12px 0;padding:10px;border:1px solid #bcc7b6;border-radius:8px;font:13px system-ui;background:#fff;color:#163f32}footer{text-align:center;font-size:13px}#copy-status{font-size:13px;min-height:20px}#ios-note{padding:12px;background:#fff0cb;border-radius:12px;font-size:14px}[hidden]{display:none!important}@media(max-width:350px){main{padding:26px 18px}h1{font-size:36px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="dog" aria-hidden="true">🐶</div>
+    <div class="eyebrow">Tu familia de patitas</div>
+    <h1>RecksyDog</h1>
+    <p>Adopta perros, dale la bienvenida a sus cachorros y comparte cada día en tu patio.</p>
+  </header>
+  <p id="ios-note" hidden>RecksyDog está disponible para Android. Puedes consultar su ficha y compartirla con alguien que tenga un teléfono Android.</p>
+  <a id="download" class="button" href="https://play.google.com/store/apps/details?id=com.roberub.recksy">Descargar en Google Play</a>
+  <p class="small">Para Android · Compras opcionales dentro del juego</p>
+  <div class="moments" aria-label="Descubre RecksyDog">
+    <span><b aria-hidden="true">🐾</b>Forma una familia</span>
+    <span><b aria-hidden="true">🩺</b>Cuida de ellos</span>
+    <span><b aria-hidden="true">🪢</b>Juega a la soga</span>
+  </div>
+  <details id="help">
+    <summary>¿No se abre la tienda?</summary>
+    <p><a id="web-download" href="https://play.google.com/store/apps/details?id=com.roberub.recksy" target="_blank" rel="noopener noreferrer">Abrir la versión web de Google Play ↗</a></p>
+    <p>Si Instagram no abre el enlace, toca el menú de esta página (⋯) y elige <strong>Abrir en el navegador</strong> o <strong>Abrir en Chrome</strong>, si aparece esa opción.</p>
+    <p>También puedes copiar el enlace y pegarlo en Chrome:</p>
+    <label for="store-url">Enlace de descarga</label>
+    <input id="store-url" readonly value="https://play.google.com/store/apps/details?id=com.roberub.recksy">
+    <button id="copy" type="button">Copiar enlace</button>
+    <p id="copy-status" role="status" aria-live="polite"></p>
+    <p>O abre Google Play y busca <strong>RecksyDog</strong>.</p>
+  </details>
+  <footer><a href="./">Política de privacidad</a></footer>
+</main>
+<script>
+  'use strict';
+  const storeUrl = 'https://play.google.com/store/apps/details?id=com.roberub.recksy';
+  const android = /Android/i.test(navigator.userAgent);
+  // A user tap is required. There are no automatic redirects or timed app launches.
+  if (android) {
+    document.getElementById('download').href = 'intent://details?id=com.roberub.recksy#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(storeUrl) + ';end';
+  }
+  if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    document.getElementById('ios-note').hidden = false;
+  }
+  document.getElementById('download').addEventListener('click', () => {
+    document.getElementById('help').open = true;
+  });
+  document.getElementById('copy').addEventListener('click', async () => {
+    const field = document.getElementById('store-url');
+    const status = document.getElementById('copy-status');
+    try {
+      await navigator.clipboard.writeText(storeUrl);
+      status.textContent = 'Enlace copiado. Pégalo en Chrome.';
+    } catch {
+      field.focus();
+      field.select();
+      field.setSelectionRange(0, field.value.length);
+      status.textContent = 'Mantén pulsado el enlace seleccionado y elige Copiar.';
+    }
+  });
+</script>
+</body>
+</html>
